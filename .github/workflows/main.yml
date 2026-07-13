@@ -1,0 +1,16 @@
+name: Free RDP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  rdp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Setup Windows RDP
+        run: |
+          # Download Windows RDP image
+          wget -q https://github.com/WinRDP/WinRDP/releases/latest/download/WinRDP.zip
+          # Enable RDP and connect via Ngrok
